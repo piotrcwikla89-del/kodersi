@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
 import * as Blockly from 'blockly/core'
-import { javascriptGenerator } from 'blockly/javascript'
+import * as En from 'blockly/msg/en'
 import 'blockly/blocks'
 import type { BlockType, Language } from '../types'
 import { buildToolbox, commandsFromWorkspace, registerKodersiBlocks } from '../blockly/blocks'
 import { t } from '../i18n/translations'
+
+Blockly.setLocale(En as unknown as { [key: string]: string })
 
 interface BlocklyWorkspaceProps {
   language: Language
@@ -25,6 +27,10 @@ export function BlocklyWorkspace({
 }: BlocklyWorkspaceProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const workspaceRef = useRef<Blockly.WorkspaceSvg | null>(null)
+  const onReadyRef = useRef(onReady)
+  onReadyRef.current = onReady
+
+  const blocksKey = availableBlocks.join(',')
 
   useEffect(() => {
     if (!containerRef.current) return
@@ -34,11 +40,6 @@ export function BlocklyWorkspace({
       turnLeft: t(language, 'turnLeft'),
       turnRight: t(language, 'turnRight'),
     })
-
-    // Keep generator stubs so Blockly does not warn
-    javascriptGenerator.forBlock['kodersi_move_forward'] = () => 'move_forward;\n'
-    javascriptGenerator.forBlock['kodersi_turn_left'] = () => 'turn_left;\n'
-    javascriptGenerator.forBlock['kodersi_turn_right'] = () => 'turn_right;\n'
 
     if (workspaceRef.current) {
       workspaceRef.current.dispose()
@@ -68,7 +69,6 @@ export function BlocklyWorkspace({
         minScale: 0.7,
       },
       renderer: 'geras',
-      theme: Blockly.Themes.Classic,
     })
 
     workspaceRef.current = workspace
@@ -79,7 +79,10 @@ export function BlocklyWorkspace({
       dispose: () => workspace.dispose(),
     }
 
-    onReady(api)
+    ;(window as unknown as { __kodersiBlockly?: Blockly.WorkspaceSvg }).__kodersiBlockly =
+      workspace
+
+    onReadyRef.current(api)
 
     const resize = () => Blockly.svgResize(workspace)
     resize()
@@ -87,10 +90,14 @@ export function BlocklyWorkspace({
 
     return () => {
       window.removeEventListener('resize', resize)
+      const w = window as unknown as { __kodersiBlockly?: Blockly.WorkspaceSvg }
+      if (w.__kodersiBlockly === workspace) delete w.__kodersiBlockly
       workspace.dispose()
       workspaceRef.current = null
     }
-  }, [language, availableBlocks, onReady])
+    // availableBlocks captured via blocksKey
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [language, blocksKey])
 
   return <div className="blockly-host" ref={containerRef} />
 }
