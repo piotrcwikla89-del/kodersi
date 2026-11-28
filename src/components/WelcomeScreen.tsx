@@ -17,11 +17,17 @@ export function WelcomeScreen() {
   const [pickerProfileId, setPickerProfileId] = useState<string | null>(null)
 
   const onLang = (lang: Language) => setLanguage(lang)
-  const previewCharacter = state.profiles[0]?.characterId ?? 'adventurer'
+  const previewCharacter = state.profiles[0]?.characterId ?? 'casual'
 
   return (
     <div className="screen welcome-screen">
-      <div className="welcome-sky" />
+      <div className="welcome-sky" aria-hidden>
+        <span className="sparkle" style={{ top: '14%', left: '22%' }} />
+        <span className="sparkle" style={{ top: '22%', left: '68%', animationDelay: '0.6s' }} />
+        <span className="sparkle" style={{ top: '38%', left: '48%', animationDelay: '1.2s' }} />
+        <span className="sparkle" style={{ top: '18%', left: '84%', animationDelay: '1.8s' }} />
+        <span className="sparkle" style={{ top: '48%', left: '12%', animationDelay: '0.9s' }} />
+      </div>
       <div className="welcome-hills" aria-hidden>
         <span className="hill h1" />
         <span className="hill h2" />

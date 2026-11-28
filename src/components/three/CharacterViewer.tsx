@@ -2,35 +2,22 @@ import { Suspense, useEffect } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { ContactShadows, OrbitControls } from '@react-three/drei'
 import { GltfModel, preloadModel } from './GltfModel'
-import { getCharacter, getRobot, type CharacterOption, type RobotOption } from '../../data/characters'
+import { getRobot } from '../../data/characters'
 
 interface CharacterViewerProps {
-  characterId?: string
-  robotId?: string
+  robotId: string
   className?: string
   autoRotate?: boolean
   cameraPosition?: [number, number, number]
 }
 
-function StageModel({ option }: { option: CharacterOption | RobotOption }) {
-  return (
-    <GltfModel
-      path={option.modelPath}
-      scale={option.scale ?? 1}
-      position={[0, option.yOffset ?? 0, 0]}
-    />
-  )
-}
-
 export function CharacterViewer({
-  characterId,
   robotId,
   className = '',
   autoRotate = true,
-  cameraPosition = [2.35, 1.55, 2.9],
+  cameraPosition = [2.2, 1.3, 2.8],
 }: CharacterViewerProps) {
-  const option = robotId ? getRobot(robotId) : getCharacter(characterId ?? 'adventurer')
-  const lookAtY = robotId ? 0.55 : 0.78
+  const option = getRobot(robotId)
 
   useEffect(() => {
     preloadModel(option.modelPath)
@@ -44,21 +31,27 @@ export function CharacterViewer({
         camera={{ position: cameraPosition, fov: 32 }}
         gl={{ antialias: true, alpha: true }}
       >
-        <ambientLight intensity={0.8} />
-        <directionalLight castShadow position={[3.5, 6, 2.5]} intensity={1.4} />
-        <hemisphereLight intensity={0.45} groundColor="#9ad5c0" />
+        <ambientLight intensity={0.95} color="#ffe8f2" />
+        <directionalLight castShadow position={[3.2, 5.5, 2.8]} intensity={1.15} color="#fff1e6" />
+        <pointLight position={[-2, 2.5, 2]} intensity={0.55} color="#ffb4d4" />
+        <hemisphereLight intensity={0.55} color="#fff5fb" groundColor="#ffd6e8" />
         <Suspense fallback={null}>
-          <StageModel option={option} />
-          <ContactShadows opacity={0.38} scale={5} blur={2.2} far={3.5} />
+          <GltfModel
+            path={option.modelPath}
+            scale={option.scale ?? 1}
+            position={[0, option.yOffset ?? 0, 0]}
+            softenMaterials
+          />
+          <ContactShadows opacity={0.28} scale={5} blur={2.6} far={3.5} color="#d4a5b8" />
         </Suspense>
         <OrbitControls
           enableZoom={false}
           enablePan={false}
           autoRotate={autoRotate}
-          autoRotateSpeed={1.05}
+          autoRotateSpeed={0.85}
           minPolarAngle={Math.PI / 3.4}
           maxPolarAngle={Math.PI / 2.05}
-          target={[0, lookAtY, 0]}
+          target={[0, 0.55, 0]}
         />
       </Canvas>
     </div>

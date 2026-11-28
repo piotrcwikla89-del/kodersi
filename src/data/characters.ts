@@ -1,67 +1,78 @@
 export interface CharacterOption {
   id: string
-  modelPath: string
+  /** Cute 2D sprite for UI (friendly for kids) */
+  spritePath: string
+  /** Optional CSS filter to create pastel color variants */
+  spriteFilter?: string
   nameKey: string
-  scale?: number
-  yOffset?: number
+  accent: string
 }
 
 export interface RobotOption {
   id: string
   modelPath: string
+  spritePath: string
   nameKey: string
   scale?: number
   yOffset?: number
+  accent: string
 }
 
+/** Soft, chibi-first looks for young girls — pastel variants of the cute hero sprite. */
 export const CHARACTERS: CharacterOption[] = [
   {
-    id: 'adventurer',
-    modelPath: '/models/characters/Adventurer.glb',
-    nameKey: 'char_adventurer',
-    scale: 0.82,
-  },
-  {
     id: 'casual',
-    modelPath: '/models/characters/Casual.glb',
+    spritePath: '/assets/avatars/avatar-2.png',
     nameKey: 'char_casual',
-    scale: 0.82,
-  },
-  {
-    id: 'medieval',
-    modelPath: '/models/characters/Medieval.glb',
-    nameKey: 'char_medieval',
-    scale: 0.82,
+    accent: '#ffb4d4',
   },
   {
     id: 'witch',
-    modelPath: '/models/characters/Witch.glb',
+    spritePath: '/assets/avatars/avatar-2.png',
+    spriteFilter: 'hue-rotate(-28deg) saturate(1.2) brightness(1.05)',
     nameKey: 'char_witch',
-    scale: 0.82,
-  },
-  {
-    id: 'scifi',
-    modelPath: '/models/characters/SciFi.glb',
-    nameKey: 'char_scifi',
-    scale: 0.82,
-  },
-  {
-    id: 'punk',
-    modelPath: '/models/characters/Punk.glb',
-    nameKey: 'char_punk',
-    scale: 0.82,
-  },
-  {
-    id: 'worker',
-    modelPath: '/models/characters/Worker.glb',
-    nameKey: 'char_worker',
-    scale: 0.82,
+    accent: '#e9d5ff',
   },
   {
     id: 'formal',
-    modelPath: '/models/characters/Formal.glb',
+    spritePath: '/assets/avatars/avatar-2.png',
+    spriteFilter: 'hue-rotate(40deg) saturate(1.15)',
     nameKey: 'char_formal',
-    scale: 0.82,
+    accent: '#c4b5fd',
+  },
+  {
+    id: 'medieval',
+    spritePath: '/assets/avatars/avatar-2.png',
+    spriteFilter: 'hue-rotate(310deg) saturate(1.25)',
+    nameKey: 'char_medieval',
+    accent: '#f9a8d4',
+  },
+  {
+    id: 'scifi',
+    spritePath: '/assets/avatars/avatar-2.png',
+    spriteFilter: 'hue-rotate(-55deg) saturate(1.2) brightness(1.08)',
+    nameKey: 'char_scifi',
+    accent: '#a5d8ff',
+  },
+  {
+    id: 'punk',
+    spritePath: '/assets/avatars/avatar-2.png',
+    spriteFilter: 'hue-rotate(20deg) saturate(1.35) brightness(1.05)',
+    nameKey: 'char_punk',
+    accent: '#fb7185',
+  },
+  {
+    id: 'worker',
+    spritePath: '/assets/avatars/avatar-2.png',
+    spriteFilter: 'hue-rotate(70deg) saturate(1.1)',
+    nameKey: 'char_worker',
+    accent: '#fcd34d',
+  },
+  {
+    id: 'adventurer',
+    spritePath: '/assets/avatars/avatar-1.png',
+    nameKey: 'char_adventurer',
+    accent: '#fdba74',
   },
 ]
 
@@ -69,16 +80,20 @@ export const ROBOTS: RobotOption[] = [
   {
     id: 'leela',
     modelPath: '/models/robot/Leela.glb',
+    spritePath: '/assets/robot/idle.png',
     nameKey: 'robot_leela',
-    scale: 0.55,
+    scale: 0.5,
     yOffset: 0,
+    accent: '#fb923c',
   },
   {
     id: 'george',
     modelPath: '/models/robot/George.glb',
+    spritePath: '/assets/robot/cheer.png',
     nameKey: 'robot_george',
-    scale: 0.5,
+    scale: 0.48,
     yOffset: 0,
+    accent: '#f9a8d4',
   },
 ]
 

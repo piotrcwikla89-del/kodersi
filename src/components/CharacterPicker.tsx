@@ -1,5 +1,5 @@
 import { useApp } from '../context/AppContext'
-import { CHARACTERS, ROBOTS } from '../data/characters'
+import { CHARACTERS, ROBOTS, getCharacter, getRobot } from '../data/characters'
 import { CharacterViewer } from './three/CharacterViewer'
 import type { TranslationKey } from '../i18n/translations'
 
@@ -12,6 +12,9 @@ export function CharacterPicker({ profileId, onClose }: CharacterPickerProps) {
   const { state, tr, renameProfile, updateProfileField } = useApp()
   const profile = state.profiles.find((p) => p.id === profileId)
   if (!profile) return null
+
+  const hero = getCharacter(profile.characterId)
+  const robot = getRobot(profile.robotId)
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal>
@@ -26,18 +29,31 @@ export function CharacterPicker({ profileId, onClose }: CharacterPickerProps) {
         <p className="picker-hint">{tr('chooseLookHint')}</p>
 
         <div className="picker-stage">
-          <CharacterViewer
-            characterId={profile.characterId}
-            className="picker-stage-view"
-            autoRotate
-            cameraPosition={[2.4, 1.55, 3]}
-          />
-          <CharacterViewer
-            robotId={profile.robotId}
-            className="picker-stage-view"
-            autoRotate
-            cameraPosition={[2.2, 1.3, 2.8]}
-          />
+          <div
+            className="picker-stage-view cute-stage"
+            style={{ ['--avatar-accent' as string]: hero.accent }}
+          >
+            <img
+              src={hero.spritePath}
+              alt=""
+              style={{ filter: hero.spriteFilter }}
+              className="cute-stage-img"
+              draggable={false}
+            />
+            <strong>{tr(hero.nameKey as TranslationKey)}</strong>
+          </div>
+          <div
+            className="picker-stage-view cute-stage robot-stage"
+            style={{ ['--avatar-accent' as string]: robot.accent }}
+          >
+            <CharacterViewer
+              robotId={profile.robotId}
+              className="picker-robot-3d"
+              autoRotate
+              cameraPosition={[2.2, 1.3, 2.8]}
+            />
+            <strong>{tr(robot.nameKey as TranslationKey)}</strong>
+          </div>
         </div>
 
         <h3>{tr('heroModel')}</h3>
@@ -48,10 +64,18 @@ export function CharacterPicker({ profileId, onClose }: CharacterPickerProps) {
               <button
                 key={c.id}
                 type="button"
-                className={`picker-card text-only ${selected ? 'is-selected' : ''}`}
+                className={`picker-card cute-pick ${selected ? 'is-selected' : ''}`}
                 onClick={() => updateProfileField(profileId, { characterId: c.id })}
+                style={{ ['--avatar-accent' as string]: c.accent }}
               >
-                <span className={`picker-swatch char-${c.id}`} aria-hidden />
+                <span className="cute-pick-frame">
+                  <img
+                    src={c.spritePath}
+                    alt=""
+                    style={{ filter: c.spriteFilter }}
+                    draggable={false}
+                  />
+                </span>
                 <strong>{tr(c.nameKey as TranslationKey)}</strong>
               </button>
             )
@@ -66,10 +90,13 @@ export function CharacterPicker({ profileId, onClose }: CharacterPickerProps) {
               <button
                 key={r.id}
                 type="button"
-                className={`picker-card text-only ${selected ? 'is-selected' : ''}`}
+                className={`picker-card cute-pick ${selected ? 'is-selected' : ''}`}
                 onClick={() => updateProfileField(profileId, { robotId: r.id })}
+                style={{ ['--avatar-accent' as string]: r.accent }}
               >
-                <span className={`picker-swatch robot-${r.id}`} aria-hidden />
+                <span className="cute-pick-frame robot">
+                  <img src={r.spritePath} alt="" draggable={false} />
+                </span>
                 <strong>{tr(r.nameKey as TranslationKey)}</strong>
               </button>
             )

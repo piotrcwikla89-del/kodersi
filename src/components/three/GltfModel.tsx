@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { useGLTF, useAnimations } from '@react-three/drei'
+import { useFrame } from '@react-three/fiber'
+import { useAnimations, useGLTF } from '@react-three/drei'
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js'
 import type { Group, Object3D } from 'three'
+import { applyFriendlyIdlePose, softenCharacterMaterials } from './friendlyPose'
 
 interface GltfModelProps {
   path: string
@@ -11,6 +13,8 @@ interface GltfModelProps {
   castShadow?: boolean
   receiveShadow?: boolean
   playIdle?: boolean
+  friendlyPose?: boolean
+  softenMaterials?: boolean
 }
 
 export function GltfModel({
@@ -21,8 +25,11 @@ export function GltfModel({
   castShadow = true,
   receiveShadow = true,
   playIdle = true,
+  friendlyPose = false,
+  softenMaterials = false,
 }: GltfModelProps) {
   const group = useRef<Group>(null)
+  const posed = useRef(false)
   const { scene, animations } = useGLTF(path)
 
   const prepared = useMemo(() => {
@@ -38,10 +45,15 @@ export function GltfModel({
         mesh.receiveShadow = receiveShadow
       }
     })
+    if (softenMaterials) softenCharacterMaterials(root)
     return root
-  }, [scene, castShadow, receiveShadow])
+  }, [scene, castShadow, receiveShadow, softenMaterials])
 
   const { actions, names } = useAnimations(animations, group)
+
+  useEffect(() => {
+    posed.current = false
+  }, [prepared])
 
   useEffect(() => {
     if (!playIdle || names.length === 0) return
@@ -54,6 +66,12 @@ export function GltfModel({
       action.fadeOut(0.2)
     }
   }, [actions, names, playIdle])
+
+  useFrame(({ clock }) => {
+    if (!friendlyPose || names.length > 0) return
+    applyFriendlyIdlePose(prepared, clock.elapsedTime)
+    posed.current = true
+  })
 
   return (
     <group ref={group} scale={scale} position={position} rotation={rotation}>

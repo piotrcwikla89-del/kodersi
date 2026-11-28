@@ -1,26 +1,29 @@
 :root {
-  --ink: #16323a;
-  --ink-soft: #4a6670;
-  --paper: #fff9f2;
-  --paper-2: #e8fbf6;
-  --teal: #0ea5a8;
-  --teal-deep: #0a6f72;
-  --mint: #2dd4bf;
-  --lagoon: #5eead4;
-  --sand: #ffe0b8;
-  --amber: #ff9f43;
-  --gold: #ffd166;
-  --coral: #ff6b57;
+  --ink: #5b3a4a;
+  --ink-soft: #8a6274;
+  --paper: #fff7fb;
+  --paper-2: #ffe9f3;
+  --teal: #f472b6;
+  --teal-deep: #db2777;
+  --mint: #f9a8d4;
+  --lagoon: #fda4af;
+  --sand: #ffe0c2;
+  --amber: #fb923c;
+  --gold: #fcd34d;
+  --coral: #fb7185;
   --rose: #ff8fab;
-  --sky: #7dd3fc;
-  --sky-deep: #38bdf8;
-  --grass: #4ade80;
-  --grass-deep: #16a34a;
-  --rock: #8b7355;
-  --rock-deep: #5c4a36;
-  --shadow: rgba(12, 48, 56, 0.18);
-  --shadow-deep: rgba(8, 30, 36, 0.28);
-  --radius: 22px;
+  --blush: #ffc1d9;
+  --lilac: #e9d5ff;
+  --peach: #ffd8bf;
+  --sky: #a5d8ff;
+  --sky-deep: #74c0fc;
+  --grass: #b2f2bb;
+  --grass-deep: #8ce99a;
+  --rock: #d0b8a8;
+  --rock-deep: #b08978;
+  --shadow: rgba(219, 39, 119, 0.14);
+  --shadow-deep: rgba(157, 23, 77, 0.22);
+  --radius: 24px;
   --font-display: 'Fredoka', system-ui, sans-serif;
   --font-body: 'Nunito', system-ui, sans-serif;
 }
@@ -42,10 +45,10 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   background:
-    radial-gradient(ellipse 90% 55% at 8% -10%, #ffd6a5 0%, transparent 55%),
-    radial-gradient(ellipse 70% 50% at 95% 0%, #7dd3fc 0%, transparent 50%),
-    radial-gradient(ellipse 60% 40% at 50% 100%, #5eead4 0%, transparent 55%),
-    linear-gradient(165deg, #fff6ea 0%, #e7fbf7 42%, #d4f3ff 100%);
+    radial-gradient(ellipse 90% 55% at 8% -10%, #ffd0e4 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 95% 0%, #e9d5ff 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, #ffd8bf 0%, transparent 55%),
+    linear-gradient(165deg, #fff5f9 0%, #ffe9f4 42%, #f3e8ff 100%);
   background-attachment: fixed;
   overflow-x: hidden;
 }
@@ -92,32 +95,32 @@ p {
 }
 
 .btn.primary {
-  background: linear-gradient(180deg, #21c2c5 0%, var(--teal-deep) 100%);
+  background: linear-gradient(180deg, #fb8ac4 0%, var(--teal-deep) 100%);
   color: #fff;
   box-shadow:
-    0 4px 0 #075456,
-    0 12px 22px rgba(14, 165, 168, 0.35);
+    0 4px 0 #9d174d,
+    0 12px 22px rgba(244, 114, 182, 0.35);
 }
 
 .btn.secondary {
-  background: linear-gradient(180deg, #ffb45c 0%, var(--amber) 100%);
+  background: linear-gradient(180deg, #ffc9a3 0%, #fb923c 100%);
   color: var(--ink);
   box-shadow:
-    0 4px 0 #d97706,
-    0 10px 18px rgba(255, 159, 67, 0.35);
+    0 4px 0 #c2410c,
+    0 10px 18px rgba(251, 146, 60, 0.3);
 }
 
 .btn.ghost {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.65);
   color: var(--teal-deep);
-  border: 2px solid rgba(14, 165, 168, 0.28);
+  border: 2px solid rgba(244, 114, 182, 0.28);
   backdrop-filter: blur(8px);
 }
 
 .btn.danger {
-  background: linear-gradient(180deg, #ff8a78 0%, var(--coral) 100%);
+  background: linear-gradient(180deg, #fda4af 0%, var(--coral) 100%);
   color: #fff;
-  box-shadow: 0 4px 0 #c2410c;
+  box-shadow: 0 4px 0 #be123c;
 }
 
 .btn-row {
@@ -130,10 +133,10 @@ p {
 
 .lang-switch {
   display: inline-flex;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.78);
   border-radius: 999px;
   padding: 0.22rem;
-  border: 1px solid rgba(14, 165, 168, 0.18);
+  border: 1px solid rgba(244, 114, 182, 0.2);
   box-shadow: 0 6px 16px var(--shadow);
 
   button {
@@ -147,9 +150,9 @@ p {
   }
 
   .is-active {
-    background: linear-gradient(180deg, var(--teal) 0%, var(--teal-deep) 100%);
+    background: linear-gradient(180deg, #fb8ac4 0%, var(--teal-deep) 100%);
     color: #fff;
-    box-shadow: 0 3px 0 #075456;
+    box-shadow: 0 3px 0 #9d174d;
   }
 }
 
@@ -190,10 +193,34 @@ p {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 18% 22%, rgba(255, 209, 102, 0.55), transparent 28%),
-    radial-gradient(circle at 78% 18%, rgba(125, 211, 252, 0.5), transparent 32%),
-    radial-gradient(circle at 60% 70%, rgba(74, 222, 128, 0.22), transparent 35%);
+    radial-gradient(circle at 18% 22%, rgba(255, 193, 217, 0.7), transparent 28%),
+    radial-gradient(circle at 78% 18%, rgba(233, 213, 255, 0.65), transparent 32%),
+    radial-gradient(circle at 60% 70%, rgba(255, 216, 191, 0.4), transparent 35%),
+    radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.35), transparent 25%);
   animation: skyPulse 10s ease-in-out infinite alternate;
+}
+
+.welcome-sky .sparkle,
+.welcome-decor span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #ffb4d4 60%, transparent 70%);
+  opacity: 0.7;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.9;
+  }
 }
 
 .welcome-sky::before,
@@ -266,7 +293,7 @@ p {
   left: -12%;
   width: 55%;
   height: 120%;
-  background: linear-gradient(180deg, #86efac 0%, #22c55e 55%, #15803d 100%);
+  background: linear-gradient(180deg, #ffc1d9 0%, #f9a8d4 55%, #f472b6 100%);
   opacity: 0.55;
   animation: hillSway 12s ease-in-out infinite alternate;
 }
@@ -275,8 +302,8 @@ p {
   left: 28%;
   width: 60%;
   height: 130%;
-  background: linear-gradient(180deg, #5eead4 0%, #14b8a6 50%, #0f766e 100%);
-  opacity: 0.5;
+  background: linear-gradient(180deg, #e9d5ff 0%, #d8b4fe 50%, #c084fc 100%);
+  opacity: 0.48;
   animation: hillSway 15s ease-in-out infinite alternate-reverse;
 }
 
@@ -284,8 +311,8 @@ p {
   right: -15%;
   width: 58%;
   height: 125%;
-  background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 55%, #0369a1 100%);
-  opacity: 0.42;
+  background: linear-gradient(180deg, #ffd8bf 0%, #fdba74 55%, #fb923c 100%);
+  opacity: 0.4;
   animation: hillSway 18s ease-in-out infinite alternate;
 }
 
@@ -371,11 +398,11 @@ p {
 .brand-title {
   font-size: clamp(3rem, 8vw, 5rem);
   letter-spacing: 0.05em;
-  background: linear-gradient(180deg, #0ea5a8 0%, #0a6f72 55%, #ff8a4c 120%);
+  background: linear-gradient(180deg, #fb8ac4 0%, #db2777 48%, #fb923c 120%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 6px 0 rgba(10, 111, 114, 0.18));
+  filter: drop-shadow(0 6px 0 rgba(219, 39, 119, 0.18));
   margin-top: 0;
 }
 
@@ -404,14 +431,14 @@ p {
 
 .profile-card {
   position: relative;
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(232, 251, 246, 0.88));
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(255, 233, 243, 0.9));
   border-radius: 28px;
   padding: 1.4rem 1.2rem 1.1rem;
   text-align: center;
   box-shadow:
     0 18px 36px var(--shadow),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  border: 2px solid rgba(255, 255, 255, 0.7);
+  border: 2px solid rgba(255, 182, 213, 0.55);
   transform-style: preserve-3d;
   transition: transform 0.2s ease;
   animation: popIn 0.85s cubic-bezier(0.2, 0.9, 0.2, 1) both;
@@ -452,7 +479,7 @@ p {
   flex-wrap: wrap;
 
   input {
-    border: 2px solid rgba(14, 165, 168, 0.25);
+    border: 2px solid rgba(244, 114, 182, 0.25);
     border-radius: 12px;
     padding: 0.4rem 0.7rem;
   }
@@ -529,11 +556,11 @@ p {
   inset: 0;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.9), transparent 42%),
-    linear-gradient(160deg, #dffcf5, #ffe4c2 55%, #c7f0ff);
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.95), transparent 42%),
+    linear-gradient(160deg, #ffe3f0, #ffd8bf 55%, #e9d5ff);
   box-shadow:
     0 10px 22px var(--shadow),
-    inset 0 -10px 18px rgba(14, 165, 168, 0.18);
+    inset 0 -10px 18px rgba(244, 114, 182, 0.18);
 }
 
 .sprite-avatar img {
@@ -555,6 +582,93 @@ p {
   height: 92%;
   border-radius: 50%;
   overflow: hidden;
+}
+
+.cute-avatar {
+  --avatar-accent: #ffb4d4;
+}
+
+.cute-avatar-img {
+  position: relative;
+  z-index: 1;
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  object-position: center 12%;
+  filter: drop-shadow(0 4px 6px rgba(219, 39, 119, 0.18));
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+.cute-guide {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--avatar-accent, #ffb4d4) 55%, white), transparent 62%);
+}
+
+.cute-guide-img {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: 92%;
+  max-width: 100%;
+  object-fit: contain;
+  animation: floaty 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 12px rgba(219, 39, 119, 0.16));
+}
+
+.cute-stage {
+  display: grid;
+  place-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  background:
+    radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--avatar-accent, #ffb4d4) 65%, white), #fff7fb 70%);
+}
+
+.cute-stage-img {
+  height: 160px;
+  width: auto;
+  max-width: 90%;
+  object-fit: contain;
+  animation: floaty 3.4s ease-in-out infinite;
+  filter: drop-shadow(0 10px 14px rgba(219, 39, 119, 0.18));
+}
+
+.cute-stage strong {
+  font-family: var(--font-display);
+  color: var(--teal-deep);
+}
+
+.picker-robot-3d {
+  width: 100%;
+  height: 160px;
+  min-height: 160px;
+}
+
+.cute-pick {
+  background: linear-gradient(165deg, #fff, color-mix(in srgb, var(--avatar-accent, #ffb4d4) 35%, white));
+}
+
+.cute-pick-frame {
+  width: 100%;
+  height: 110px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--avatar-accent, #ffb4d4) 55%, white), #fff 72%);
+}
+
+.cute-pick-frame img {
+  height: 96%;
+  width: auto;
+  max-width: 92%;
+  object-fit: contain;
+}
+
+.cute-pick-frame.robot img {
+  height: 88%;
 }
 
 .r3f-frame {
@@ -597,8 +711,8 @@ p {
   height: clamp(280px, 42vw, 420px);
   border-radius: 18px;
   overflow: hidden;
-  background: linear-gradient(160deg, #dff7ff, #c8f7d8 55%, #fff4d6);
-  box-shadow: inset 0 0 0 2px rgba(14, 165, 168, 0.12);
+  background: linear-gradient(160deg, #ffe9f4, #ffd8bf 55%, #e9d5ff);
+  box-shadow: inset 0 0 0 2px rgba(244, 114, 182, 0.14);
 }
 
 .r3f-board canvas {
@@ -637,7 +751,7 @@ p {
   appearance: none;
   border: 2px solid transparent;
   border-radius: 16px;
-  background: linear-gradient(165deg, #fff, #e8fbf6);
+  background: linear-gradient(165deg, #fff, #ffe9f3);
   padding: 0.55rem;
   display: grid;
   gap: 0.35rem;
@@ -652,8 +766,8 @@ p {
 }
 
 .picker-card.is-selected {
-  border-color: #0ea5a8;
-  box-shadow: 0 0 0 3px rgba(14, 165, 168, 0.22), 0 10px 22px var(--shadow);
+  border-color: #f472b6;
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.25), 0 10px 22px var(--shadow);
 }
 
 .picker-preview {
@@ -676,8 +790,8 @@ p {
   min-height: 220px;
   border-radius: 18px;
   overflow: hidden;
-  background: radial-gradient(circle at 40% 18%, #fff, #d7f4ff 68%);
-  box-shadow: inset 0 0 0 2px rgba(14, 165, 168, 0.12);
+  background: radial-gradient(circle at 40% 18%, #fff, #ffe0ef 68%);
+  box-shadow: inset 0 0 0 2px rgba(244, 114, 182, 0.14);
 }
 
 .picker-card.text-only {
@@ -710,7 +824,7 @@ p {
 }
 
 .picker-name input {
-  border: 2px solid rgba(14, 165, 168, 0.22);
+  border: 2px solid rgba(244, 114, 182, 0.25);
   border-radius: 12px;
   padding: 0.55rem 0.75rem;
 }
@@ -776,9 +890,9 @@ p {
   inset: auto -10% -20% -10%;
   height: 55%;
   background:
-    radial-gradient(ellipse at 20% 40%, rgba(74, 222, 128, 0.35), transparent 45%),
-    radial-gradient(ellipse at 70% 30%, rgba(14, 165, 168, 0.28), transparent 40%),
-    linear-gradient(180deg, transparent, rgba(22, 163, 74, 0.12));
+    radial-gradient(ellipse at 20% 40%, rgba(255, 193, 217, 0.45), transparent 45%),
+    radial-gradient(ellipse at 70% 30%, rgba(233, 213, 255, 0.4), transparent 40%),
+    linear-gradient(180deg, transparent, rgba(251, 146, 60, 0.12));
   pointer-events: none;
   z-index: 0;
 }
@@ -915,7 +1029,7 @@ p {
   border: none;
   border-radius: 22px;
   padding: 1.1rem;
-  background: linear-gradient(160deg, #fff, #e8fbf6);
+  background: linear-gradient(160deg, #fff, #ffe9f3);
   box-shadow: 0 12px 24px var(--shadow);
   text-align: left;
   cursor: pointer;
@@ -933,7 +1047,7 @@ p {
 
 .mission-card.is-done {
   border-top-color: var(--gold);
-  background: linear-gradient(160deg, #fff9e8, #e8fbf6);
+  background: linear-gradient(160deg, #fff3e8, #ffe9f3);
 }
 
 .mission-card.is-locked {
@@ -960,12 +1074,12 @@ p {
   grid-template-columns: 120px 1fr;
   gap: 1rem;
   align-items: center;
-  background: linear-gradient(120deg, rgba(255, 255, 255, 0.9), rgba(224, 255, 250, 0.85));
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.94), rgba(255, 233, 243, 0.9));
   border-radius: var(--radius);
   padding: 1rem 1.15rem;
   margin-bottom: 1rem;
   box-shadow: 0 12px 26px var(--shadow);
-  border: 2px solid rgba(255, 255, 255, 0.7);
+  border: 2px solid rgba(255, 182, 213, 0.5);
   overflow: hidden;
 
   .sprite-character,
@@ -995,7 +1109,7 @@ p {
 
 .board-panel,
 .editor-panel {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92), rgba(232, 251, 246, 0.88));
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(255, 233, 243, 0.9));
   border-radius: var(--radius);
   padding: 1rem;
   box-shadow: 0 14px 30px var(--shadow);
@@ -1207,7 +1321,7 @@ p {
   height: 100%;
   border-radius: 16px;
   overflow: hidden;
-  border: 2px solid rgba(14, 165, 168, 0.18);
+  border: 2px solid rgba(244, 114, 182, 0.18);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
 }
 
@@ -1233,7 +1347,7 @@ p {
 }
 
 .success-modal {
-  background: linear-gradient(165deg, #fff, #e8fbf6 60%, #fff3d6);
+  background: linear-gradient(165deg, #fff, #ffe9f3 60%, #ffe8d4);
   border-radius: 28px;
   padding: 1.6rem;
   max-width: 440px;
@@ -1260,7 +1374,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: linear-gradient(180deg, #e8fbf6, #cffafe);
+  background: linear-gradient(180deg, #ffe9f3, #ffd6e8);
   border-radius: 999px;
   padding: 0.3rem 0.8rem;
   font-weight: 800;
@@ -1292,7 +1406,7 @@ p {
     margin: 0.75rem 0;
     padding: 0.8rem;
     border-radius: 14px;
-    border: 2px solid rgba(14, 165, 168, 0.25);
+    border: 2px solid rgba(244, 114, 182, 0.25);
     text-align: center;
     letter-spacing: 0.3em;
     font-size: 1.3rem;
@@ -1366,7 +1480,7 @@ p {
 
   input,
   select {
-    border: 2px solid rgba(14, 165, 168, 0.22);
+    border: 2px solid rgba(244, 114, 182, 0.22);
     border-radius: 12px;
     padding: 0.55rem 0.75rem;
   }
@@ -1396,7 +1510,7 @@ p {
 }
 
 .badge-card {
-  background: linear-gradient(165deg, #fff, #e8fbf6);
+  background: linear-gradient(165deg, #fff, #ffe9f3);
   border-radius: var(--radius);
   padding: 1rem;
   text-align: center;

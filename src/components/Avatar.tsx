@@ -1,4 +1,4 @@
-import { CharacterViewer } from './three/CharacterViewer'
+import { getCharacter } from '../data/characters'
 
 interface AvatarProps {
   characterId: string
@@ -7,18 +7,21 @@ interface AvatarProps {
 }
 
 export function Avatar({ characterId, size = 72, className = '' }: AvatarProps) {
+  const character = getCharacter(characterId)
+
   return (
     <div
-      className={`sprite-avatar r3f-avatar ${className}`}
-      style={{ width: size, height: size }}
+      className={`sprite-avatar cute-avatar ${className}`}
+      style={{ width: size, height: size, ['--avatar-accent' as string]: character.accent }}
       aria-hidden
     >
       <div className="sprite-avatar-ring" />
-      <CharacterViewer
-        characterId={characterId}
-        className="avatar-canvas"
-        autoRotate
-        cameraPosition={[2.1, 1.45, 2.6]}
+      <img
+        src={character.spritePath}
+        alt=""
+        className="cute-avatar-img"
+        style={{ filter: character.spriteFilter }}
+        draggable={false}
       />
     </div>
   )

@@ -38,8 +38,8 @@ export function createDefaultState(): AppState {
       soundEnabled: true,
     },
     profiles: [
-      createProfile('profile-1', 'Iskierka', 'adventurer', 'leela', 'pl'),
-      createProfile('profile-2', 'Zorza', 'witch', 'george', 'pl'),
+      createProfile('profile-1', 'Iskierka', 'casual', 'leela', 'pl'),
+      createProfile('profile-2', 'Zorza', 'medieval', 'george', 'pl'),
     ],
     activeProfileId: null,
   }
@@ -48,9 +48,9 @@ export function createDefaultState(): AppState {
 function migrateProfile(p: Profile): Profile {
   return {
     ...p,
-    characterId: p.characterId || (p.avatarId === 'avatar-2' ? 'witch' : 'adventurer'),
+    characterId: p.characterId || (p.avatarId === 'avatar-2' ? 'witch' : 'casual'),
     robotId: p.robotId || (p.id === 'profile-2' ? 'george' : 'leela'),
-    avatarId: p.avatarId || p.characterId || 'adventurer',
+    avatarId: p.avatarId || p.characterId || 'casual',
   }
 }
 

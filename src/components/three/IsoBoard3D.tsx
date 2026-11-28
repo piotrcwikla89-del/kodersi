@@ -85,12 +85,12 @@ function BoardScene({
 
         return (
           <group key={cellKey(x, y)} position={[x, 0, y]}>
-            <GltfModel path={tile} scale={0.5} position={[0, 0, 0]} />
+            <GltfModel path={tile} scale={0.5} position={[0, 0, 0]} softenMaterials />
             {isObstacle && (
-              <GltfModel path="/models/props/rock.glb" scale={0.7} position={[0, 0.45, 0]} />
+              <GltfModel path="/models/props/rock.glb" scale={0.7} position={[0, 0.45, 0]} softenMaterials />
             )}
             {isGoal && !isObstacle && (
-              <GltfModel path="/models/props/chest.glb" scale={0.45} position={[0, 0.42, 0]} />
+              <GltfModel path="/models/props/chest.glb" scale={0.45} position={[0, 0.42, 0]} softenMaterials />
             )}
           </group>
         )
@@ -104,6 +104,7 @@ function BoardScene({
           path={robotOpt.modelPath}
           scale={(robotOpt.scale ?? 0.5) * (celebrating ? 1.08 : 1)}
           position={[0, robotOpt.yOffset ?? 0, 0]}
+          softenMaterials
         />
       </group>
     </group>
@@ -119,14 +120,15 @@ export function IsoBoard3D(props: IsoBoard3DProps) {
         camera={{ position: [7.5, 8.5, 7.5], fov: 32 }}
         gl={{ antialias: true }}
       >
-        <color attach="background" args={['#dff7ff']} />
-        <fog attach="fog" args={['#dff7ff', 14, 28]} />
-        <ambientLight intensity={0.7} />
-        <directionalLight castShadow position={[6, 12, 4]} intensity={1.35} />
-        <hemisphereLight intensity={0.4} groundColor="#86efac" />
+        <color attach="background" args={['#ffe9f4']} />
+        <fog attach="fog" args={['#ffe9f4', 14, 28]} />
+        <ambientLight intensity={0.85} color="#ffe8f4" />
+        <directionalLight castShadow position={[6, 12, 4]} intensity={1.15} color="#fff4e8" />
+        <pointLight position={[-4, 6, 2]} intensity={0.45} color="#ffb7d5" />
+        <hemisphereLight intensity={0.5} color="#fff7fb" groundColor="#ffd0e4" />
         <Suspense fallback={null}>
           <BoardScene {...props} />
-          <ContactShadows opacity={0.32} scale={18} blur={2.4} far={8} />
+          <ContactShadows opacity={0.26} scale={18} blur={2.6} far={8} color="#d4a5b8" />
         </Suspense>
         <OrbitControls
           enablePan={false}
