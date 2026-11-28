@@ -22,6 +22,11 @@ export function WelcomeScreen() {
   return (
     <div className="screen welcome-screen">
       <div className="welcome-sky" />
+      <div className="welcome-hills" aria-hidden>
+        <span className="hill h1" />
+        <span className="hill h2" />
+        <span className="hill h3" />
+      </div>
       <header className="welcome-header">
         <div className="lang-switch" role="group" aria-label={tr('language')}>
           <button

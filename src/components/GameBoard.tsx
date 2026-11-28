@@ -1,5 +1,4 @@
 import type { Direction, MissionLevel, Position } from '../types'
-import { facingToDegrees } from '../game/robotEngine'
 
 interface GameBoardProps {
   level: MissionLevel
@@ -13,6 +12,18 @@ function cellKey(x: number, y: number) {
   return `${x}-${y}`
 }
 
+/** Isometric project: north points up-right on screen. */
+function isoProject(x: number, y: number, tileW: number, tileH: number) {
+  return {
+    left: (x - y) * (tileW / 2),
+    top: (x + y) * (tileH / 2),
+  }
+}
+
+function facingClass(facing: Direction): string {
+  return `face-${facing}`
+}
+
 export function GameBoard({
   level,
   robot,
@@ -21,77 +32,112 @@ export function GameBoard({
   celebrating = false,
 }: GameBoardProps) {
   const obstacleSet = new Set(level.obstacles.map((o) => cellKey(o.x, o.y)))
-  const cells: Array<{ x: number; y: number }> = []
+  const maxDim = Math.max(level.gridWidth, level.gridHeight)
+  const tileW = Math.min(72, Math.floor(520 / maxDim))
+  const tileH = Math.round(tileW * 0.58)
 
+  const cells: Array<{ x: number; y: number }> = []
   for (let y = 0; y < level.gridHeight; y++) {
     for (let x = 0; x < level.gridWidth; x++) {
       cells.push({ x, y })
     }
   }
 
-  const cellSize = Math.min(
-    56,
-    Math.floor(420 / Math.max(level.gridWidth, level.gridHeight)),
-  )
+  // Sort painter's algorithm: back to front
+  cells.sort((a, b) => a.x + a.y - (b.x + b.y) || a.x - b.x)
+
+  const originX = ((level.gridHeight - 1) * tileW) / 2
+  const boardW = originX + ((level.gridWidth - 1) * tileW) / 2 + tileW + 24
+  const boardH = ((level.gridWidth + level.gridHeight - 2) * tileH) / 2 + tileH + 56
+
+  const robotPos = isoProject(robot.x, robot.y, tileW, tileH)
 
   return (
-    <div
-      className="game-board"
-      style={{
-        gridTemplateColumns: `repeat(${level.gridWidth}, ${cellSize}px)`,
-        gridTemplateRows: `repeat(${level.gridHeight}, ${cellSize}px)`,
-      }}
-    >
-      {cells.map(({ x, y }) => {
-        const isGoal = x === level.goal.x && y === level.goal.y
-        const isObstacle = obstacleSet.has(cellKey(x, y))
-        const isStart = x === level.start.x && y === level.start.y
-        const classes = [
-          'game-cell',
-          isGoal ? 'is-goal' : '',
-          isObstacle ? 'is-obstacle' : '',
-          isStart ? 'is-start' : '',
-        ]
-          .filter(Boolean)
-          .join(' ')
-
-        return (
-          <div key={cellKey(x, y)} className={classes} style={{ width: cellSize, height: cellSize }}>
-            {isGoal && !isObstacle && (
-              <svg className="goal-icon" viewBox="0 0 32 32" aria-hidden>
-                <rect x="6" y="12" width="20" height="14" rx="3" fill="#E9C46A" />
-                <rect x="6" y="12" width="20" height="5" fill="#F4A261" />
-                <circle cx="16" cy="19" r="2.5" fill="#0D7377" />
-              </svg>
-            )}
-            {isObstacle && (
-              <svg className="obstacle-icon" viewBox="0 0 32 32" aria-hidden>
-                <path d="M6 24L12 10l6 6 4-8 4 16H6z" fill="#6B705C" />
-              </svg>
-            )}
-          </div>
-        )
-      })}
-
+    <div className="iso-stage">
+      <div className="iso-glow" aria-hidden />
       <div
-        className={`robot ${bump ? 'is-bump' : ''}`}
-        style={{
-          width: cellSize * 0.72,
-          height: cellSize * 0.72,
-          transform: `translate(${robot.x * cellSize + cellSize * 0.14}px, ${
-            robot.y * cellSize + cellSize * 0.14
-          }px) rotate(${facingToDegrees(facing)}deg)`,
-        }}
+        className="iso-board"
+        style={{ width: boardW, height: boardH }}
       >
-        <div className={celebrating ? 'robot-inner is-celebrate' : 'robot-inner'}>
-          <svg viewBox="0 0 48 48" aria-hidden>
-            <rect x="8" y="12" width="32" height="28" rx="8" fill="#0D7377" />
-            <rect x="14" y="18" width="8" height="8" rx="2" fill="#E8F6F3" />
-            <rect x="26" y="18" width="8" height="8" rx="2" fill="#E8F6F3" />
-            <rect x="16" y="30" width="16" height="4" rx="2" fill="#F4A261" />
-            <polygon points="24,2 30,12 18,12" fill="#E76F51" />
-            <circle cx="24" cy="8" r="2" fill="#FFE8D6" />
-          </svg>
+        <div
+          className="iso-world"
+          style={{ transform: `translate(${originX + 12}px, 28px)` }}
+        >
+          {cells.map(({ x, y }) => {
+            const isGoal = x === level.goal.x && y === level.goal.y
+            const isObstacle = obstacleSet.has(cellKey(x, y))
+            const isStart = x === level.start.x && y === level.start.y
+            const { left, top } = isoProject(x, y, tileW, tileH)
+            const checker = (x + y) % 2 === 0
+
+            return (
+              <div
+                key={cellKey(x, y)}
+                className={[
+                  'iso-tile',
+                  checker ? 'is-a' : 'is-b',
+                  isGoal ? 'is-goal' : '',
+                  isObstacle ? 'is-obstacle' : '',
+                  isStart ? 'is-start' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                style={{
+                  width: tileW,
+                  height: tileH,
+                  transform: `translate(${left}px, ${top}px)`,
+                  zIndex: x + y,
+                }}
+              >
+                <div className="iso-tile-face" />
+                <div className="iso-tile-left" />
+                <div className="iso-tile-right" />
+                {isGoal && !isObstacle && (
+                  <div className="iso-prop iso-chest" aria-hidden>
+                    <span className="chest-lid" />
+                    <span className="chest-body" />
+                    <span className="chest-lock" />
+                  </div>
+                )}
+                {isObstacle && (
+                  <div className="iso-prop iso-rock" aria-hidden>
+                    <span />
+                  </div>
+                )}
+              </div>
+            )
+          })}
+
+          <div
+            className={`iso-robot ${bump ? 'is-bump' : ''} ${celebrating ? 'is-celebrate' : ''}`}
+            style={{
+              width: tileW * 0.7,
+              height: tileW * 0.85,
+              transform: `translate(${robotPos.left + tileW * 0.15}px, ${
+                robotPos.top - tileH * 0.55
+              }px)`,
+              zIndex: robot.x + robot.y + 20,
+            }}
+          >
+            <div className="iso-robot-shadow" />
+            <div className={`iso-robot-orient ${facingClass(facing)}`}>
+              <div className="iso-robot-body">
+                <div className="iso-robot-antenna" />
+                <div className="iso-robot-head">
+                  <span className="eye left" />
+                  <span className="eye right" />
+                  <span className="visor" />
+                </div>
+                <div className="iso-robot-torso">
+                  <span className="panel" />
+                </div>
+                <div className="iso-robot-feet">
+                  <span />
+                  <span />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

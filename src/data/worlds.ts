@@ -7,7 +7,7 @@ export const WORLDS: WorldDefinition[] = [
     titleKey: 'world_robotopia_title',
     descriptionKey: 'world_robotopia_desc',
     locked: false,
-    themeColor: '#0D7377',
+    themeColor: '#0EA5A8',
   },
   {
     id: 'logic',
@@ -15,7 +15,7 @@ export const WORLDS: WorldDefinition[] = [
     titleKey: 'world_logic_title',
     descriptionKey: 'world_logic_desc',
     locked: true,
-    themeColor: '#2A9D8F',
+    themeColor: '#38BDF8',
   },
   {
     id: 'forest',
@@ -23,7 +23,7 @@ export const WORLDS: WorldDefinition[] = [
     titleKey: 'world_forest_title',
     descriptionKey: 'world_forest_desc',
     locked: true,
-    themeColor: '#3A7D44',
+    themeColor: '#22C55E',
   },
   {
     id: 'factory',
@@ -31,7 +31,7 @@ export const WORLDS: WorldDefinition[] = [
     titleKey: 'world_factory_title',
     descriptionKey: 'world_factory_desc',
     locked: true,
-    themeColor: '#E76F51',
+    themeColor: '#FF6B57',
   },
   {
     id: 'ai',
@@ -39,6 +39,6 @@ export const WORLDS: WorldDefinition[] = [
     titleKey: 'world_ai_title',
     descriptionKey: 'world_ai_desc',
     locked: true,
-    themeColor: '#264653',
+    themeColor: '#A78BFA',
   },
 ]
