@@ -56,7 +56,7 @@ export function WelcomeScreen() {
       <main className="welcome-main">
         <div className="brand-block">
           <div className="brand-hero">
-            <GuideCharacter mood="cheer" className="welcome-guide" />
+            <GuideCharacter mood="happy" className="welcome-guide" />
             <div className="brand-copy">
               <h1 className="brand-title">{tr('appName')}</h1>
               <p className="brand-tagline">{tr('appTagline')}</p>
