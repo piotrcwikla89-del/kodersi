@@ -2,13 +2,21 @@ import type { AppState, Language, Profile } from '../types'
 import { evaluateNewBadges } from '../data/badges'
 
 export const STORAGE_KEY = 'kodersi_app_v1'
-export const DATA_VERSION = 1
+export const DATA_VERSION = 2
 
-function createProfile(id: string, name: string, avatarId: string, language: Language): Profile {
+function createProfile(
+  id: string,
+  name: string,
+  characterId: string,
+  robotId: string,
+  language: Language,
+): Profile {
   return {
     id,
     name,
-    avatarId,
+    avatarId: characterId,
+    characterId,
+    robotId,
     language,
     xp: 0,
     stars: 0,
@@ -30,10 +38,19 @@ export function createDefaultState(): AppState {
       soundEnabled: true,
     },
     profiles: [
-      createProfile('profile-1', 'Iskierka', 'avatar-1', 'pl'),
-      createProfile('profile-2', 'Zorza', 'avatar-2', 'pl'),
+      createProfile('profile-1', 'Iskierka', 'adventurer', 'leela', 'pl'),
+      createProfile('profile-2', 'Zorza', 'witch', 'george', 'pl'),
     ],
     activeProfileId: null,
+  }
+}
+
+function migrateProfile(p: Profile): Profile {
+  return {
+    ...p,
+    characterId: p.characterId || (p.avatarId === 'avatar-2' ? 'witch' : 'adventurer'),
+    robotId: p.robotId || (p.id === 'profile-2' ? 'george' : 'leela'),
+    avatarId: p.avatarId || p.characterId || 'adventurer',
   }
 }
 
@@ -42,11 +59,14 @@ export function loadState(): AppState {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return createDefaultState()
     const parsed = JSON.parse(raw) as AppState
-    if (!parsed || parsed.version !== DATA_VERSION) return createDefaultState()
-    if (!Array.isArray(parsed.profiles) || parsed.profiles.length !== 2) {
+    if (!parsed || !Array.isArray(parsed.profiles) || parsed.profiles.length !== 2) {
       return createDefaultState()
     }
-    return parsed
+    return {
+      ...parsed,
+      version: DATA_VERSION,
+      profiles: parsed.profiles.map(migrateProfile) as AppState['profiles'],
+    }
   } catch {
     return createDefaultState()
   }

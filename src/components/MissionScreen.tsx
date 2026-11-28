@@ -174,7 +174,7 @@ export function MissionScreen() {
       </header>
 
       <div className="mission-story">
-        <GuideCharacter mood={phase === 'success' ? 'cheer' : phase === 'fail' ? 'think' : 'happy'} />
+        <GuideCharacter characterId={activeProfile.characterId} />
         <div>
           <p>
             <strong>{tr('story')}:</strong> {tr(mission.storyKey as TranslationKey)}
@@ -197,6 +197,7 @@ export function MissionScreen() {
             level={mission.level}
             robot={robot}
             facing={facing}
+            robotId={activeProfile.robotId}
             bump={bump}
             celebrating={phase === 'success'}
           />
@@ -239,7 +240,7 @@ export function MissionScreen() {
       {phase === 'success' && (
         <div className="modal-backdrop" role="dialog" aria-modal>
           <div className="modal success-modal">
-            <GuideCharacter mood="cheer" />
+            <GuideCharacter characterId={activeProfile.characterId} />
             <h2>{tr('successTitle')}</h2>
             <p>{tr('successBody')}</p>
             <p>

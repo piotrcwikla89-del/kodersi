@@ -25,7 +25,7 @@ export function RewardsScreen() {
       </header>
 
       <div className="rewards-summary">
-        <Avatar avatarId={activeProfile.avatarId} size={80} />
+        <Avatar characterId={activeProfile.characterId} size={96} />
         <div>
           <h2>{activeProfile.name}</h2>
           <p>

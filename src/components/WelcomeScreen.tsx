@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useApp } from '../context/AppContext'
 import { Avatar } from './Avatar'
 import { GuideCharacter } from './GuideCharacter'
+import { CharacterPicker } from './CharacterPicker'
 import type { Language } from '../types'
 
 export function WelcomeScreen() {
@@ -13,11 +14,10 @@ export function WelcomeScreen() {
     selectProfile,
     setScreen,
   } = useApp()
-  const [editingId, setEditingId] = useState<string | null>(null)
-  const [draftName, setDraftName] = useState('')
-  const { renameProfile } = useApp()
+  const [pickerProfileId, setPickerProfileId] = useState<string | null>(null)
 
   const onLang = (lang: Language) => setLanguage(lang)
+  const previewCharacter = state.profiles[0]?.characterId ?? 'adventurer'
 
   return (
     <div className="screen welcome-screen">
@@ -56,7 +56,7 @@ export function WelcomeScreen() {
       <main className="welcome-main">
         <div className="brand-block">
           <div className="brand-hero">
-            <GuideCharacter mood="happy" className="welcome-guide" />
+            <GuideCharacter characterId={previewCharacter} className="welcome-guide" />
             <div className="brand-copy">
               <h1 className="brand-title">{tr('appName')}</h1>
               <p className="brand-tagline">{tr('appTagline')}</p>
@@ -76,7 +76,7 @@ export function WelcomeScreen() {
                     className="profile-select"
                     onClick={() => selectProfile(profile.id)}
                   >
-                    <Avatar avatarId={profile.avatarId} size={96} />
+                    <Avatar characterId={profile.characterId} size={110} />
                     <span className="profile-name">{profile.name}</span>
                     <span className="profile-meta">
                       {hasProgress
@@ -84,45 +84,26 @@ export function WelcomeScreen() {
                         : tr('startAdventure')}
                     </span>
                   </button>
-                  {editingId === profile.id ? (
-                    <div className="profile-edit">
-                      <input
-                        value={draftName}
-                        onChange={(e) => setDraftName(e.target.value)}
-                        maxLength={16}
-                        aria-label={tr('editName')}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          renameProfile(profile.id, draftName)
-                          setEditingId(null)
-                        }}
-                      >
-                        {tr('save')}
-                      </button>
-                      <button type="button" onClick={() => setEditingId(null)}>
-                        {tr('cancel')}
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      className="text-btn"
-                      onClick={() => {
-                        setEditingId(profile.id)
-                        setDraftName(profile.name)
-                      }}
-                    >
-                      {tr('editName')}
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    className="text-btn"
+                    onClick={() => setPickerProfileId(profile.id)}
+                  >
+                    {tr('chooseLook')}
+                  </button>
                 </article>
               )
             })}
           </div>
         </section>
       </main>
+
+      {pickerProfileId && (
+        <CharacterPicker
+          profileId={pickerProfileId}
+          onClose={() => setPickerProfileId(null)}
+        />
+      )}
     </div>
   )
 }

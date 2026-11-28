@@ -106,7 +106,7 @@ export function ParentPanel() {
             return (
               <article key={profile.id} className="parent-profile-card">
                 <div className="parent-profile-head">
-                  <Avatar avatarId={profile.avatarId} size={64} />
+                  <Avatar characterId={profile.characterId} size={72} />
                   <div>
                     <h2>{profile.name}</h2>
                     <p>

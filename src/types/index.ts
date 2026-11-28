@@ -71,7 +71,10 @@ export interface MissionProgress {
 export interface Profile {
   id: string
   name: string
+  /** @deprecated kept for migration */
   avatarId: string
+  characterId: string
+  robotId: string
   language: Language
   xp: number
   stars: number

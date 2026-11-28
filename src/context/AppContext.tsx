@@ -33,6 +33,7 @@ interface AppContextValue {
   selectProfile: (id: string) => void
   updateActiveProfile: (updater: (p: Profile) => Profile) => void
   renameProfile: (id: string, name: string) => void
+  updateProfileField: (id: string, patch: Partial<Profile>) => void
   setProfileLanguage: (id: string, lang: Language) => void
   setParentPin: (pin: string) => void
   setSoundEnabled: (enabled: boolean) => void
@@ -109,6 +110,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }))
   }, [])
 
+  const updateProfileField = useCallback((id: string, patch: Partial<Profile>) => {
+    setState((prev) => ({
+      ...prev,
+      profiles: prev.profiles.map((p) =>
+        p.id === id ? { ...p, ...patch } : p,
+      ) as AppState['profiles'],
+    }))
+  }, [])
+
   const setProfileLanguage = useCallback((id: string, lang: Language) => {
     setState((prev) => ({
       ...prev,
@@ -179,6 +189,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     selectProfile,
     updateActiveProfile,
     renameProfile,
+    updateProfileField,
     setProfileLanguage,
     setParentPin,
     setSoundEnabled,

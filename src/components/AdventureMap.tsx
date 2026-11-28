@@ -31,7 +31,7 @@ export function AdventureMap() {
           {tr('back')}
         </button>
         <div className="map-profile">
-          <Avatar avatarId={activeProfile.avatarId} size={48} />
+          <Avatar characterId={activeProfile.characterId} size={56} />
           <div>
             <strong>{activeProfile.name}</strong>
             <span>
@@ -65,7 +65,7 @@ export function AdventureMap() {
 
       <main className="map-main">
         <div className="map-intro">
-          <GuideCharacter mood="happy" />
+          <GuideCharacter characterId={activeProfile.characterId} />
           <div>
             <h1>{tr('adventureMap')}</h1>
             <p>{tr('chooseWorld')}</p>
