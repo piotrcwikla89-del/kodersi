@@ -2,7 +2,7 @@ export interface CharacterOption {
   id: string
   /** Cute 2D sprite for UI (friendly for kids) */
   spritePath: string
-  /** Optional CSS filter to create pastel color variants */
+  /** Optional CSS filter — keep mild so skin stays warm */
   spriteFilter?: string
   nameKey: string
   accent: string
@@ -18,7 +18,7 @@ export interface RobotOption {
   accent: string
 }
 
-/** Soft, chibi-first looks for young girls — pastel variants of the cute hero sprite. */
+/** Soft chibi looks — mild filters so skin stays peachy, not green. */
 export const CHARACTERS: CharacterOption[] = [
   {
     id: 'casual',
@@ -29,48 +29,49 @@ export const CHARACTERS: CharacterOption[] = [
   {
     id: 'witch',
     spritePath: '/assets/avatars/avatar-2.png',
-    spriteFilter: 'hue-rotate(-28deg) saturate(1.2) brightness(1.05)',
+    spriteFilter: 'hue-rotate(-18deg) saturate(1.15) brightness(1.03)',
     nameKey: 'char_witch',
     accent: '#e9d5ff',
   },
   {
-    id: 'formal',
-    spritePath: '/assets/avatars/avatar-2.png',
-    spriteFilter: 'hue-rotate(40deg) saturate(1.15)',
-    nameKey: 'char_formal',
-    accent: '#c4b5fd',
-  },
-  {
     id: 'medieval',
     spritePath: '/assets/avatars/avatar-2.png',
-    spriteFilter: 'hue-rotate(310deg) saturate(1.25)',
+    spriteFilter: 'hue-rotate(12deg) saturate(1.2) brightness(1.04)',
     nameKey: 'char_medieval',
     accent: '#f9a8d4',
   },
   {
-    id: 'scifi',
-    spritePath: '/assets/avatars/avatar-2.png',
-    spriteFilter: 'hue-rotate(-55deg) saturate(1.2) brightness(1.08)',
-    nameKey: 'char_scifi',
-    accent: '#a5d8ff',
-  },
-  {
     id: 'punk',
     spritePath: '/assets/avatars/avatar-2.png',
-    spriteFilter: 'hue-rotate(20deg) saturate(1.35) brightness(1.05)',
+    spriteFilter: 'saturate(1.35) brightness(1.05) contrast(1.05)',
     nameKey: 'char_punk',
     accent: '#fb7185',
   },
   {
+    id: 'formal',
+    spritePath: '/assets/avatars/avatar-2.png',
+    spriteFilter: 'hue-rotate(-8deg) saturate(0.95) brightness(1.06)',
+    nameKey: 'char_formal',
+    accent: '#c4b5fd',
+  },
+  {
+    id: 'scifi',
+    spritePath: '/assets/avatars/avatar-2.png',
+    spriteFilter: 'hue-rotate(8deg) saturate(1.1) brightness(1.08)',
+    nameKey: 'char_scifi',
+    accent: '#a5d8ff',
+  },
+  {
     id: 'worker',
     spritePath: '/assets/avatars/avatar-2.png',
-    spriteFilter: 'hue-rotate(70deg) saturate(1.1)',
+    spriteFilter: 'sepia(0.15) saturate(1.25) brightness(1.05)',
     nameKey: 'char_worker',
     accent: '#fcd34d',
   },
   {
     id: 'adventurer',
     spritePath: '/assets/avatars/avatar-1.png',
+    spriteFilter: 'saturate(1.05) brightness(1.04)',
     nameKey: 'char_adventurer',
     accent: '#fdba74',
   },
