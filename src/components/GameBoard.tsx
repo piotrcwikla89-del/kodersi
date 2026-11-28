@@ -12,7 +12,6 @@ function cellKey(x: number, y: number) {
   return `${x}-${y}`
 }
 
-/** Isometric project: north points up-right on screen. */
 function isoProject(x: number, y: number, tileW: number, tileH: number) {
   return {
     left: (x - y) * (tileW / 2),
@@ -20,8 +19,11 @@ function isoProject(x: number, y: number, tileW: number, tileH: number) {
   }
 }
 
-function facingClass(facing: Direction): string {
-  return `face-${facing}`
+function tileSrc(kind: 'normal' | 'goal' | 'obstacle' | 'start', checker: boolean): string {
+  if (kind === 'goal') return '/assets/tiles/goal.png'
+  if (kind === 'obstacle') return '/assets/tiles/obstacle.png'
+  if (kind === 'start') return '/assets/tiles/start.png'
+  return checker ? '/assets/tiles/grass_a.png' : '/assets/tiles/grass_c.png'
 }
 
 export function GameBoard({
@@ -33,8 +35,8 @@ export function GameBoard({
 }: GameBoardProps) {
   const obstacleSet = new Set(level.obstacles.map((o) => cellKey(o.x, o.y)))
   const maxDim = Math.max(level.gridWidth, level.gridHeight)
-  const tileW = Math.min(72, Math.floor(520 / maxDim))
-  const tileH = Math.round(tileW * 0.58)
+  const tileW = Math.min(84, Math.floor(560 / maxDim))
+  const tileH = Math.round(tileW * 0.62)
 
   const cells: Array<{ x: number; y: number }> = []
   for (let y = 0; y < level.gridHeight; y++) {
@@ -42,26 +44,27 @@ export function GameBoard({
       cells.push({ x, y })
     }
   }
-
-  // Sort painter's algorithm: back to front
   cells.sort((a, b) => a.x + a.y - (b.x + b.y) || a.x - b.x)
 
   const originX = ((level.gridHeight - 1) * tileW) / 2
-  const boardW = originX + ((level.gridWidth - 1) * tileW) / 2 + tileW + 24
-  const boardH = ((level.gridWidth + level.gridHeight - 2) * tileH) / 2 + tileH + 56
+  const boardW = originX + ((level.gridWidth - 1) * tileW) / 2 + tileW + 28
+  const boardH = ((level.gridWidth + level.gridHeight - 2) * tileH) / 2 + tileH + 72
 
   const robotPos = isoProject(robot.x, robot.y, tileW, tileH)
+  const robotSrc = bump
+    ? '/assets/robot/hurt.png'
+    : celebrating
+      ? '/assets/robot/cheer.png'
+      : '/assets/robot/idle.png'
 
   return (
     <div className="iso-stage">
       <div className="iso-glow" aria-hidden />
-      <div
-        className="iso-board"
-        style={{ width: boardW, height: boardH }}
-      >
+      <div className="iso-grain" aria-hidden />
+      <div className="iso-board" style={{ width: boardW, height: boardH }}>
         <div
           className="iso-world"
-          style={{ transform: `translate(${originX + 12}px, 28px)` }}
+          style={{ transform: `translate(${originX + 14}px, 36px)` }}
         >
           {cells.map(({ x, y }) => {
             const isGoal = x === level.goal.x && y === level.goal.y
@@ -69,73 +72,54 @@ export function GameBoard({
             const isStart = x === level.start.x && y === level.start.y
             const { left, top } = isoProject(x, y, tileW, tileH)
             const checker = (x + y) % 2 === 0
+            const kind = isObstacle
+              ? 'obstacle'
+              : isGoal
+                ? 'goal'
+                : isStart
+                  ? 'start'
+                  : 'normal'
 
             return (
               <div
                 key={cellKey(x, y)}
-                className={[
-                  'iso-tile',
-                  checker ? 'is-a' : 'is-b',
-                  isGoal ? 'is-goal' : '',
-                  isObstacle ? 'is-obstacle' : '',
-                  isStart ? 'is-start' : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
+                className={`iso-tile-img ${kind === 'goal' ? 'is-goal' : ''} ${
+                  kind === 'start' ? 'is-start' : ''
+                }`}
                 style={{
                   width: tileW,
-                  height: tileH,
-                  transform: `translate(${left}px, ${top}px)`,
+                  height: Math.round(tileW * 0.95),
+                  transform: `translate(${left}px, ${top - tileH * 0.35}px)`,
                   zIndex: x + y,
                 }}
               >
-                <div className="iso-tile-face" />
-                <div className="iso-tile-left" />
-                <div className="iso-tile-right" />
+                <img src={tileSrc(kind, checker)} alt="" draggable={false} />
                 {isGoal && !isObstacle && (
-                  <div className="iso-prop iso-chest" aria-hidden>
-                    <span className="chest-lid" />
-                    <span className="chest-body" />
-                    <span className="chest-lock" />
-                  </div>
-                )}
-                {isObstacle && (
-                  <div className="iso-prop iso-rock" aria-hidden>
-                    <span />
-                  </div>
+                  <img
+                    className="iso-overlay-prop"
+                    src="/assets/props/crate.png"
+                    alt=""
+                    draggable={false}
+                  />
                 )}
               </div>
             )
           })}
 
           <div
-            className={`iso-robot ${bump ? 'is-bump' : ''} ${celebrating ? 'is-celebrate' : ''}`}
+            className={`iso-actor ${bump ? 'is-bump' : ''} ${celebrating ? 'is-celebrate' : ''}`}
             style={{
-              width: tileW * 0.7,
-              height: tileW * 0.85,
-              transform: `translate(${robotPos.left + tileW * 0.15}px, ${
-                robotPos.top - tileH * 0.55
+              width: tileW * 1.25,
+              height: tileW * 1.45,
+              transform: `translate(${robotPos.left - tileW * 0.12}px, ${
+                robotPos.top - tileH * 1.25
               }px)`,
-              zIndex: robot.x + robot.y + 20,
+              zIndex: robot.x + robot.y + 30,
             }}
           >
-            <div className="iso-robot-shadow" />
-            <div className={`iso-robot-orient ${facingClass(facing)}`}>
-              <div className="iso-robot-body">
-                <div className="iso-robot-antenna" />
-                <div className="iso-robot-head">
-                  <span className="eye left" />
-                  <span className="eye right" />
-                  <span className="visor" />
-                </div>
-                <div className="iso-robot-torso">
-                  <span className="panel" />
-                </div>
-                <div className="iso-robot-feet">
-                  <span />
-                  <span />
-                </div>
-              </div>
+            <div className="iso-actor-shadow" />
+            <div className={`iso-actor-face face-${facing}`}>
+              <img src={robotSrc} alt="" draggable={false} />
             </div>
           </div>
         </div>

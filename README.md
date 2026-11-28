@@ -16,7 +16,8 @@ Edukacyjna aplikacja webowa do nauki podstaw programowania przez zabawę (advent
 
 - React + TypeScript + Vite
 - Google Blockly
-- SVG + CSS animations
+- CSS animations + isometric board
+- Free CC0 sprites: GameArt2D (characters/robot), Kenney.nl (isometric tiles) — see `public/assets/CREDITS.md`
 
 ## Uruchomienie lokalne
 

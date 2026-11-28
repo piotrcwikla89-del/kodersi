@@ -55,9 +55,13 @@ export function WelcomeScreen() {
 
       <main className="welcome-main">
         <div className="brand-block">
-          <GuideCharacter mood="cheer" className="welcome-guide" />
-          <h1 className="brand-title">{tr('appName')}</h1>
-          <p className="brand-tagline">{tr('appTagline')}</p>
+          <div className="brand-hero">
+            <GuideCharacter mood="cheer" className="welcome-guide" />
+            <div className="brand-copy">
+              <h1 className="brand-title">{tr('appName')}</h1>
+              <p className="brand-tagline">{tr('appTagline')}</p>
+            </div>
+          </div>
         </div>
 
         <section className="profile-pick" aria-label={tr('chooseProfile')}>
